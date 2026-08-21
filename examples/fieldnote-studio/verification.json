@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "generated": [
+    "/Users/user/master-execution-blueprint-repo/examples/fieldnote-studio/fieldnote-financial-model.xlsx",
+    "/Users/user/master-execution-blueprint-repo/examples/fieldnote-studio/fieldnote-execution-blueprint.docx"
+  ],
+  "financial_results": {
+    "Downside": {
+      "scenario": "Downside",
+      "projects": 17,
+      "revenue": 59500,
+      "direct_cost": 11050,
+      "contribution": 48450,
+      "contribution_margin": 0.8142857142857143,
+      "marketing": 7500,
+      "founder_expense": 48000,
+      "founder_cash": 18000,
+      "founder_deferred": 30000,
+      "operating_profit": -14850,
+      "net_cash_flow": 15150,
+      "ending_cash": 40150,
+      "minimum_cash": 22700
+    },
+    "Base": {
+      "scenario": "Base",
+      "projects": 28,
+      "revenue": 98000,
+      "direct_cost": 19200,
+      "contribution": 78800,
+      "contribution_margin": 0.8040816326530612,
+      "marketing": 13500,
+      "founder_expense": 48000,
+      "founder_cash": 24000,
+      "founder_deferred": 24000,
+      "operating_profit": 9500,
+      "net_cash_flow": 33500,
+      "ending_cash": 58500,
+      "minimum_cash": 23850
+    },
+    "Upside": {
+      "scenario": "Upside",
+      "projects": 39,
+      "revenue": 136500,
+      "direct_cost": 29850,
+      "contribution": 106650,
+      "contribution_margin": 0.7813186813186813,
+      "marketing": 22500,
+      "founder_expense": 48000,
+      "founder_cash": 34000,
+      "founder_deferred": 14000,
+      "operating_profit": 28350,
+      "net_cash_flow": 42350,
+      "ending_cash": 67350,
+      "minimum_cash": 26200
+    }
+  },
+  "workbook_sheets": [
+    "Summary",
+    "Assumptions",
+    "Downside",
+    "Base",
+    "Upside"
+  ],
+  "heading_count": 27,
+  "table_count": 28,
+  "paragraph_count": 98
+}
