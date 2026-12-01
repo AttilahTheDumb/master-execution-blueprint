@@ -29,7 +29,7 @@ def test_skill_frontmatter_and_links():
     assert match
     frontmatter = yaml.safe_load(match.group(1))
     assert frontmatter["name"] == "master-execution-blueprint"
-    assert frontmatter["version"] == "0.1.0"
+    assert frontmatter["version"] == "0.1.1"
     assert len(frontmatter["description"]) <= 60
     assert frontmatter["description"].endswith(".")
     assert match.group(2).strip()
@@ -79,3 +79,11 @@ def test_generated_docx_structure():
     ]:
         assert title in headings
     assert len(document.tables) >= 20
+
+
+def test_annual_unit_price_and_profit_to_cash_bridge():
+    workbook = load_workbook(EXAMPLE / "fieldnote-financial-model.xlsx")
+    model = load_example_module()
+    for name, result in model.RESULTS.items():
+        assert workbook[name]["C14"].value == "=IF(B14=0,0,D14/B14)"
+        assert result["net_cash_flow"] == result["operating_profit"] + result["founder_deferred"]
