@@ -1,0 +1,33 @@
+name: Weekly portfolio health
+on:
+  schedule:
+    - cron: '37 8 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/scripts/portfolio_health.py'
+      - '.github/workflows/portfolio-health.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/portfolio_health.py'
+      - '.github/workflows/portfolio-health.yml'
+permissions:
+  contents: read
+  actions: read
+  issues: read
+  pull-requests: read
+  deployments: read
+  pages: read
+jobs:
+  check:
+    if: github.repository == 'AttilahTheDumb/master-execution-blueprint'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/portfolio_health.py
+        env:
+          GH_TOKEN: ${{ github.token }}
