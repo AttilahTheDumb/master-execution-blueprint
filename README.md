@@ -125,3 +125,7 @@ The tests validate frontmatter, linked files, financial reconciliation, workbook
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+## Maintenance
+
+This repository is the canonical source for the skill. Release from a reviewed commit after regenerating the example and running pytest. The annual unit price is revenue divided by completed projects. Founder compensation deferred during the year reconciles economic profit to cash flow in this fictional model. Regenerate the pinned dependency file with `uv pip compile --generate-hashes requirements.in -o requirements.txt`.

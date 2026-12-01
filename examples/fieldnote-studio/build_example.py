@@ -199,9 +199,11 @@ def build_workbook() -> None:
             ])
         total_row = 14
         ws.cell(total_row, 1, "12-month total / ending")
-        for col in range(2, 17):
+        for col in (2, *range(4, 17)):
             letter = get_column_letter(col)
             ws.cell(total_row, col, f"=SUM({letter}2:{letter}13)")
+        # Unit price across the year is weighted by completed projects.
+        ws.cell(total_row, 3, "=IF(B14=0,0,D14/B14)")
         ws.cell(total_row, 17, "=Q2")
         ws.cell(total_row, 18, "=R13")
         for cell in ws[total_row]:
@@ -706,7 +708,7 @@ def verify_outputs() -> dict:
         assert phrase.lower() in full_text.lower(), phrase
     payload = {
         "ok": True,
-        "generated": [str(XLSX_PATH), str(DOCX_PATH)],
+        "generated": [XLSX_PATH.name, DOCX_PATH.name],
         "financial_results": {k: {x: v for x, v in r.items() if x != "months"} for k, r in RESULTS.items()},
         "workbook_sheets": wb.sheetnames,
         "heading_count": len(headings),

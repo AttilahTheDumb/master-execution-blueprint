@@ -1,8 +1,8 @@
 {
   "ok": true,
   "generated": [
-    "/Users/user/master-execution-blueprint-repo/examples/fieldnote-studio/fieldnote-financial-model.xlsx",
-    "/Users/user/master-execution-blueprint-repo/examples/fieldnote-studio/fieldnote-execution-blueprint.docx"
+    "fieldnote-financial-model.xlsx",
+    "fieldnote-execution-blueprint.docx"
   ],
   "financial_results": {
     "Downside": {
